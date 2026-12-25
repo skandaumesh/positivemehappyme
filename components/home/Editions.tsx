@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { CheckIcon } from "@/components/art/Icons";
 import { Mandala } from "@/components/art/Mandala";
-import { EDITIONS, EDITION_KEYS, MRP, PRICES, discountPercent, formatINR, site } from "@/lib/site";
+import { EDITIONS, EDITION_KEYS, MRP, OFFER_NAME, PRICES, discountPercent, formatINR, site } from "@/lib/site";
 import { AddToCart } from "@/components/cart/AddToCart";
 
 const LOOK = {
@@ -72,7 +72,8 @@ export function Editions() {
                       </>
                     )}
                     {off > 0 ? (
-                      <span className="absolute top-4 left-4 rounded-full bg-maroon px-4 py-1.5 text-sm font-bold text-ivory shadow-md">
+                      <span className="absolute top-3 left-3 rounded-full bg-maroon px-3 py-1 text-xs font-bold text-ivory shadow-md">
+                        {OFFER_NAME ? `${OFFER_NAME} · ` : ""}
                         {off}% OFF
                       </span>
                     ) : null}

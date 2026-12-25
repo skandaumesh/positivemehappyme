@@ -18,6 +18,9 @@ export const PRICES: Record<EditionKey, number> = { kids: 399, adults: 399, dail
 /** Original price in ₹ for editions on offer: shown struck through with the % off. Remove to end the offer. */
 export const MRP: Partial<Record<EditionKey, number>> = { daily31: 999 };
 
+/** Name shown on the photo badge of editions on offer. Set to "" to show only the % off. */
+export const OFFER_NAME: string = "🎄 Christmas Offer";
+
 /** Whole-number discount for an edition on offer (999 → 799 = 20), otherwise 0. */
 export function discountPercent(key: EditionKey) {
   const mrp = MRP[key];
