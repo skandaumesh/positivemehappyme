@@ -15,6 +15,8 @@ export type Order = {
   address: string | null;
   kids_qty: number;
   adults_qty: number;
+  /** Missing until the column from supabase/schema.sql has been added. */
+  daily31_qty?: number;
   total: number;
   screenshot_path: string;
   status: OrderStatus;

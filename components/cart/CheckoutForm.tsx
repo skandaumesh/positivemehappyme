@@ -19,6 +19,7 @@ import {
   EDITIONS,
   EDITION_KEYS,
   MAX_QTY_PER_EDITION,
+  MRP,
   PRICES,
   priceLabel,
   priceTotal,
@@ -43,6 +44,7 @@ const ERROR_ORDER: ErrorKey[] = ["qty", "name", "phone", "email", "mapLink", "sc
 const EDITION_IMAGE: Record<EditionKey, string> = {
   kids: site.images.kids || site.images.pouch,
   adults: site.images.adults || site.images.pouch,
+  daily31: site.images.daily31 || site.images.pouch,
 };
 
 /** true only after hydration, so the saved cart (localStorage) never flashes as "empty" */
@@ -145,7 +147,7 @@ export function CheckoutForm() {
 
   function validate(): Errors {
     const e: Errors = {};
-    if (qty.kids + qty.adults < 1) e.qty = "Please choose at least one book.";
+    if (cartCount(qty) < 1) e.qty = "Please choose at least one book.";
     if (fields.name.trim().length < 2) e.name = "Please enter your full name.";
     if (!normalizePhone(fields.phone)) e.phone = "Please enter a valid 10-digit mobile number.";
     if (!isEmail(fields.email.trim())) e.email = "Please enter a valid email address.";
@@ -187,6 +189,7 @@ export function CheckoutForm() {
       body.set("address", fields.address.trim());
       body.set("kidsQty", String(qty.kids));
       body.set("adultsQty", String(qty.adults));
+      body.set("daily31Qty", String(qty.daily31));
       body.set("company", honeypot);
       body.set("screenshot", shot, shot.name);
 
@@ -255,6 +258,7 @@ export function CheckoutForm() {
                     <p className="font-serif text-lg leading-tight text-teal">{EDITIONS[key].title}</p>
                     <p className="mt-0.5 text-sm text-ink-soft">{EDITIONS[key].kitShort}</p>
                     <p className="mt-1 font-semibold text-maroon tabular-nums">
+                      {MRP[key] ? <s className="mr-1.5 font-normal text-ink-soft">{formatINR(MRP[key])}</s> : null}
                       {formatINR(PRICES[key])}
                       {qty[key] > 1 ? (
                         <span className="ml-1.5 font-normal text-ink-soft">
@@ -311,7 +315,10 @@ export function CheckoutForm() {
                 <span className="min-w-0 flex-1 text-sm text-ink-soft">
                   Add the <strong className="font-semibold text-teal">{EDITIONS[key].title}</strong> too
                 </span>
-                <span className="text-sm font-semibold text-maroon">{formatINR(PRICES[key])}</span>
+                <span className="text-sm font-semibold text-maroon">
+                  {MRP[key] ? <s className="mr-1.5 font-normal text-ink-soft">{formatINR(MRP[key])}</s> : null}
+                  {formatINR(PRICES[key])}
+                </span>
               </button>
             ))}
             <FieldError id="qty" message={errors.qty} />
@@ -637,8 +644,8 @@ function EmptyCart() {
         <BagIcon className="h-8 w-8" />
       </span>
       <p className="mt-6 font-script text-4xl text-maroon">Your cart is empty</p>
-      <p className="mt-2 text-ink-soft">Choose your Daily Dose to get started — {priceLabel()} with free delivery.</p>
-      <div className="mt-8 grid gap-3 sm:grid-cols-2">
+      <p className="mt-2 text-ink-soft">Choose your Daily Dose to get started — {priceLabel().toLowerCase()} with free delivery.</p>
+      <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row sm:flex-wrap">
         {EDITION_KEYS.map((key) => (
           <button key={key} type="button" onClick={() => cart.add(key)} className="btn btn-outline">
             Add {EDITIONS[key].title}

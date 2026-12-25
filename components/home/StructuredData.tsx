@@ -1,7 +1,7 @@
 import { EDITIONS, EDITION_KEYS, PRICES, site } from "@/lib/site";
 
 /**
- * schema.org JSON-LD for Google: the brand (Organization), the site, and both
+ * schema.org JSON-LD for Google: the brand (Organization), the site, and all
  * editions as Products with price, free shipping in India and stock status.
  * Validate at https://search.google.com/test/rich-results
  */

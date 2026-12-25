@@ -6,14 +6,23 @@
 
 export const MAX_QTY_PER_EDITION = 20;
 
-export type EditionKey = "kids" | "adults";
-export const EDITION_KEYS: EditionKey[] = ["kids", "adults"];
+export type EditionKey = "kids" | "adults" | "daily31";
+export const EDITION_KEYS: EditionKey[] = ["kids", "adults", "daily31"];
 
 /**
  * Price per kit in ₹, delivery included. The server recalculates totals from this too.
  * Change here to update prices everywhere (cards, cart, UPI QR, server totals).
  */
-export const PRICES: Record<EditionKey, number> = { kids: 399, adults: 399 };
+export const PRICES: Record<EditionKey, number> = { kids: 399, adults: 399, daily31: 799 };
+
+/** Original price in ₹ for editions on offer: shown struck through with the % off. Remove to end the offer. */
+export const MRP: Partial<Record<EditionKey, number>> = { daily31: 999 };
+
+/** Whole-number discount for an edition on offer (999 → 799 = 20), otherwise 0. */
+export function discountPercent(key: EditionKey) {
+  const mrp = MRP[key];
+  return mrp && mrp > PRICES[key] ? Math.round((1 - PRICES[key] / mrp) * 100) : 0;
+}
 
 export const priceTotal = (qty: Record<EditionKey, number>) =>
   EDITION_KEYS.reduce((sum, k) => sum + qty[k] * PRICES[k], 0);
@@ -62,6 +71,19 @@ export const EDITIONS: Record<
     ],
     kitShort: "Book + colouring pencils + bag",
   },
+  daily31: {
+    title: "31 Daily Dose",
+    fullName: "My 31 Daily Dose of Affirmation",
+    tagline: "A little positivity, every day",
+    description:
+      "A spiral-bound affirmation art book that stands on your desk or bedside table, so a positive thought is always in sight.",
+    includes: [
+      "31 Daily Dose standing book",
+      "Colouring pencil set (10 shades)",
+      "Handy take-along bag",
+    ],
+    kitShort: "Standing book + colouring pencils + bag",
+  },
 };
 
 export const site = {
@@ -82,7 +104,7 @@ export const site = {
   instagram: "positivemehappyme",
   /** Digits only, with country code, e.g. 919876543210 */
   whatsapp: (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "").replace(/\D/g, ""),
-  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "nehalal18@gmail.com",
+  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "positivemehappymee@gmail.com",
   /** Neha's Paytm UPI (decoded from her QR). Env vars can override it. */
   upiId: (process.env.NEXT_PUBLIC_UPI_ID || "8147215288@pthdfc").trim(),
   upiName: process.env.NEXT_PUBLIC_UPI_NAME || "NEHA N LAL",
@@ -103,6 +125,7 @@ export const site = {
     book: "/images/intro.jpeg",
     kids: "/images/kids-book.jpeg",
     adults: "/images/adults-book.jpeg",
+    daily31: "/images/31dailydose.jpeg",
   },
 };
 

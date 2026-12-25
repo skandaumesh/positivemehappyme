@@ -26,7 +26,7 @@ const SEO_TITLE = "Affirmation Colouring Book for Kids & Adults";
 const SHARE_TITLE = "My Daily Dose of Affirmation — Affirmation Colouring Kits for Kids & Adults";
 /** ~155 chars — the grey text under the link in Google. */
 const DESCRIPTION =
-  "My Daily Dose of Affirmation by Neha Lal — an affirmation colouring kit for kids & adults with colours and a take-along bag. ₹399, free delivery. Pay by UPI.";
+  "My Daily Dose of Affirmation by Neha Lal — an affirmation colouring kit for kids & adults with colours and a take-along bag. From ₹399, free delivery. Pay by UPI.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -60,12 +60,12 @@ export const metadata: Metadata = {
     siteName: site.name,
     title: SHARE_TITLE,
     description:
-      "Relax your mind. Colour your thoughts. Affirm your dreams. Kids & Adults editions — ₹399 with free delivery.",
+      "Relax your mind. Colour your thoughts. Affirm your dreams. Kids & Adults editions — from ₹399 with free delivery.",
   },
   twitter: {
     card: "summary_large_image",
     title: SHARE_TITLE,
-    description: "Affirmation colouring kits for kids & adults by Neha Lal. ₹399 with free delivery.",
+    description: "Affirmation colouring kits for kids & adults by Neha Lal. From ₹399 with free delivery.",
   },
   robots: {
     index: true,

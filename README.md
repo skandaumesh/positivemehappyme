@@ -1,6 +1,6 @@
 # Positive Me Happy Me — launch site
 
-Brand site with a cart for **My Daily Dose of Affirmation**. Customers add Kids/Adults kits to
+Brand site with a cart for **My Daily Dose of Affirmation**. Customers add Kids, Adults or 31 Daily Dose kits to
 the cart (saved in the browser), then on `/cart` review items, enter name, email, phone and
 Google Maps link, pay by UPI QR, upload the payment screenshot and submit. Orders land in a
 login-protected admin page at `/admin`.
@@ -30,7 +30,7 @@ Copy `.env.example` to `.env.local` and fill in:
 | `NEXT_PUBLIC_UPI_ID` | Optional — defaults to `8147215288@pthdfc` (set in `lib/site.ts`) |
 | `NEXT_PUBLIC_UPI_NAME` | Optional — defaults to `NEHA N LAL` |
 | `NEXT_PUBLIC_WHATSAPP_NUMBER` | Optional, digits with country code (`919876543210`) |
-| `NEXT_PUBLIC_CONTACT_EMAIL` | Optional — defaults to `nehalal18@gmail.com` |
+| `NEXT_PUBLIC_CONTACT_EMAIL` | Optional — defaults to `positivemehappymee@gmail.com` |
 
 ### 3. Admin login (stored in Supabase Auth)
 Admin accounts are Supabase Auth users marked `role: admin`. Create one — or run it again
@@ -63,7 +63,7 @@ environment variables → **Deploy**. Add the custom domain under **Settings →
 
 ## Swapping in real photos
 Put images in `public/images/` and set the paths in [`lib/site.ts`](lib/site.ts) → `site.images`
-(`hero`, `book`, `kids`, `adults`). Empty paths show the illustrated placeholders.
+(`hero`, `book`, `kids`, `adults`, `daily31`). Empty paths show the illustrated placeholders.
 Prices, edition copy and contact details also live in `lib/site.ts`.
 
 ## How it's secured

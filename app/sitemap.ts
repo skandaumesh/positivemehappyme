@@ -14,6 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
         img(site.images.book),
         img(site.images.kids),
         img(site.images.adults),
+        img(site.images.daily31),
         img(site.images.pouch),
         img(site.images.logo),
       ],

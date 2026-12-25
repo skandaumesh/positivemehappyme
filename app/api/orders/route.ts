@@ -84,10 +84,12 @@ async function handleOrder(request: Request) {
   const address = text(form.get("address"), 500, true);
   const kids = qty(form.get("kidsQty"));
   const adults = qty(form.get("adultsQty"));
+  // Absent when the page was opened before this product existed.
+  const daily31 = form.has("daily31Qty") ? qty(form.get("daily31Qty")) : 0;
   const file = form.get("screenshot");
 
   const errors: FieldErrors = {};
-  if (kids < 0 || adults < 0 || kids + adults < 1) errors.qty = "Please choose at least one book.";
+  if (kids < 0 || adults < 0 || daily31 < 0 || kids + adults + daily31 < 1) errors.qty = "Please choose at least one book.";
   if (name.length < 2) errors.name = "Please enter your name.";
   if (!isEmail(email)) errors.email = "Please enter a valid email address.";
   if (!phone) errors.phone = "Please enter a valid 10-digit mobile number.";
@@ -144,7 +146,9 @@ async function handleOrder(request: Request) {
       address: address || null,
       kids_qty: kids,
       adults_qty: adults,
-      total: priceTotal({ kids, adults }),
+      // Only sent when ordered, so other orders still save if the column is missing.
+      ...(daily31 > 0 ? { daily31_qty: daily31 } : {}),
+      total: priceTotal({ kids, adults, daily31 }),
       screenshot_path: path,
     })
     .select("order_no")

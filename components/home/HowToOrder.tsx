@@ -3,7 +3,7 @@ import { BagIcon, CheckIcon, UploadIcon } from "@/components/art/Icons";
 import { Ornament } from "@/components/art/Ornament";
 
 const STEPS = [
-  { title: "Add to cart", text: "Pick the Kids or Adults edition — or both.", Icon: BagIcon },
+  { title: "Add to cart", text: "Pick the Kids, Adults or 31 Daily Dose kit — or all three.", Icon: BagIcon },
   { title: "Share your details", text: "Name, mobile, email and your Google Maps location.", Icon: CheckIcon },
   { title: "Pay via UPI", text: "Scan the QR with GPay, PhonePe, Paytm or any UPI app.", Icon: QrIcon },
   { title: "Upload screenshot", text: "Add your payment screenshot and submit. That’s it!", Icon: UploadIcon },

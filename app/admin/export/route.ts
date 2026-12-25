@@ -18,7 +18,7 @@ export async function GET() {
     if (/^[=+\-@\t\r]/.test(s)) s = `'${s}`; // stop spreadsheet formula injection
     return `"${s.replace(/"/g, '""')}"`;
   };
-  const header = ["Order", "Date (IST)", "Status", "Name", "Phone", "Email", "Kids", "Adults", "Total (INR)", "Google Maps", "Address"];
+  const header = ["Order", "Date (IST)", "Status", "Name", "Phone", "Email", "Kids", "Adults", "31 Daily Dose", "Total (INR)", "Google Maps", "Address"];
   const rows = data.map((o) => [
     orderCode(o.order_no),
     new Date(o.created_at).toLocaleString("en-IN", { timeZone: "Asia/Kolkata" }),
@@ -28,6 +28,7 @@ export async function GET() {
     o.email,
     o.kids_qty,
     o.adults_qty,
+    o.daily31_qty ?? 0,
     o.total,
     o.map_link,
     o.address ?? "",

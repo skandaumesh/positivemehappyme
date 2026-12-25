@@ -27,6 +27,13 @@ create index if not exists orders_created_at_idx on public.orders (created_at de
 -- "Delete" in the admin only sets this; orders are never removed from the database.
 alter table public.orders add column if not exists deleted_at timestamptz;
 
+-- "My 31 Daily Dose of Affirmation" (safe to run on an existing orders table).
+alter table public.orders add column if not exists daily31_qty int not null default 0
+  check (daily31_qty between 0 and 20);
+alter table public.orders drop constraint if exists orders_at_least_one_book;
+alter table public.orders add constraint orders_at_least_one_book
+  check (kids_qty + adults_qty + daily31_qty > 0);
+
 -- Lock the table down: RLS on with no policies = no access for anon/authenticated.
 alter table public.orders enable row level security;
 revoke all on public.orders from anon, authenticated;

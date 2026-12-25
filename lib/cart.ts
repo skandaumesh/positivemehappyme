@@ -10,7 +10,7 @@ import { EDITION_KEYS, MAX_QTY_PER_EDITION, priceTotal, type EditionKey } from "
 export type Cart = Record<EditionKey, number>;
 
 const STORAGE_KEY = "pmhm-cart-v1";
-const EMPTY: Cart = Object.freeze({ kids: 0, adults: 0 }) as Cart;
+const EMPTY: Cart = Object.freeze({ kids: 0, adults: 0, daily31: 0 }) as Cart;
 
 let cache: Cart | null = null;
 const listeners = new Set<() => void>();
@@ -22,7 +22,7 @@ function readStorage(): Cart {
   try {
     const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? "null");
     if (!parsed || typeof parsed !== "object") return EMPTY;
-    return { kids: clampQty(parsed.kids), adults: clampQty(parsed.adults) };
+    return { kids: clampQty(parsed.kids), adults: clampQty(parsed.adults), daily31: clampQty(parsed.daily31) };
   } catch {
     return EMPTY;
   }
@@ -71,7 +71,7 @@ export const cart = {
     write({ ...getSnapshot(), [edition]: 0 });
   },
   clear() {
-    write({ kids: 0, adults: 0 });
+    write(EMPTY);
   },
 };
 

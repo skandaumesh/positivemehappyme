@@ -15,16 +15,16 @@ export function AddToCart({ edition }: { edition: EditionKey }) {
   const title = EDITIONS[edition].title;
 
   return (
-    <div className="flex flex-col items-end gap-2">
+    <div className="flex flex-col items-end gap-2 lg:items-stretch lg:gap-1 lg:text-center">
       {qty === 0 ? (
-        <button type="button" onClick={() => cart.add(edition)} className="btn btn-primary">
+        <button type="button" onClick={() => cart.add(edition)} className="btn btn-primary lg:py-2.5 lg:text-sm">
           <BagIcon className="h-5 w-5" /> Add to cart
         </button>
       ) : (
         <div
           role="group"
           aria-label={`${title} quantity`}
-          className="flex items-center rounded-full bg-teal p-1 text-ivory shadow-[0_12px_24px_-12px_rgba(15,92,90,0.7)]"
+          className="flex items-center justify-between rounded-full bg-teal p-1 text-ivory shadow-[0_12px_24px_-12px_rgba(15,92,90,0.7)]"
         >
           <button
             type="button"
@@ -49,7 +49,7 @@ export function AddToCart({ edition }: { edition: EditionKey }) {
           </button>
         </div>
       )}
-      <p className="min-h-5 text-sm text-ink-soft">
+      <p className="min-h-5 text-sm text-ink-soft lg:min-h-0">
         {qty > 0 ? (
           <>
             {formatINR(PRICES[edition] * qty)} ·{" "}

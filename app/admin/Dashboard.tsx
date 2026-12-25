@@ -62,7 +62,7 @@ export async function Dashboard({ filter, adminEmail }: { filter: OrderStatus | 
     .reduce((sum, o) => sum + o.total, 0);
   const booksToShip = orders
     .filter((o) => o.status === "verified")
-    .reduce((sum, o) => sum + o.kids_qty + o.adults_qty, 0);
+    .reduce((sum, o) => sum + o.kids_qty + o.adults_qty + (o.daily31_qty ?? 0), 0);
   const visible = filter === "all" ? orders : orders.filter((o) => o.status === filter);
 
   return (
@@ -233,6 +233,7 @@ function OrderCard({ order: o, canDelete }: { order: Order; canDelete: boolean }
   const items = [
     o.kids_qty > 0 ? `Kids × ${o.kids_qty}` : "",
     o.adults_qty > 0 ? `Adults × ${o.adults_qty}` : "",
+    o.daily31_qty ? `31 Daily Dose × ${o.daily31_qty}` : "",
   ].filter(Boolean);
   const confirmText =
     o.status === "shipped"
